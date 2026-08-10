@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.7.12
+Date: 2026-08-10
+  Features:
+    - Units built under the original mod are now adopted automatically when you switch to this fork, with their stored fluid and its temperature restored. A mod's saved data is keyed to its internal mod name, so this fork previously saw none of your existing units: they showed a blank window and stopped absorbing and refilling. Nothing was ever destroyed - switching back restored it - but the fork was useless on an existing factory. Each unit's total is read back from the hidden constant combinator it publishes to the circuit network, which is a world entity rather than mod data. You do not have to empty, pack or move anything.
+    - The stored amount now appears in alt-mode immediately after adoption, instead of staying blank until the first fluid moved in or out.
+  Changes:
+    - Declared an optional dependency on deep-storage-unit-continued, so load order is defined when both forks are installed.
+  Info:
+    - A unit adopted with an empty tank cannot have its stored temperature read back; it is set from the next fluid that enters. The mod reports this in chat when it happens.
+---------------------------------------------------------------------------------------------------
 Version: 1.7.11
 Date: 2026-08-09
   Bugfixes:
