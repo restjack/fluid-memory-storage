@@ -17,10 +17,10 @@ local function setup()
 end
 
 local min = math.min
--- Fluid amounts are floats and never land exactly on 0, so anything below this counts as empty.
+-- Anything below this much fluid counts as empty. Fluid amounts are floats and never land exactly on 0.
 local fluid_epsilon = 0.001
--- Called on build, on clone, on filter detect and again on fluid migration. Keep the render id on
--- unit_data and destroy the previous animation first, or the tinted animations stack up.
+-- Keeps the render id on unit_data and destroys the previous animation first: this is called on build,
+-- on clone, on filter detect and again on fluid migration, so without it tinted animations stack.
 -- update_display_text in shared.lua is the model.
 local function render_fluid_animation(unit_data, item)
 	local entity = unit_data.entity
@@ -75,11 +75,13 @@ local function update_unit_exterior(unit_data, inventory_count)
 	local total_count = unit_data.count + inventory_count
 
 	if inventory_count > 0 then
-		local temperature = combine_tempatures(unit_data.count, unit_data.temperature, inventory_count, entity.get_fluid(1).temperature)
 		local fluid = entity.get_fluid(1)
-		fluid.temperature = temperature
-		entity.set_fluid(1, fluid)
-		unit_data.temperature = temperature
+		if fluid then
+			local temperature = combine_tempatures(unit_data.count, unit_data.temperature, inventory_count, fluid.temperature)
+			fluid.temperature = temperature
+			entity.set_fluid(1, fluid)
+			unit_data.temperature = temperature
+		end
 	end
 
 	shared.update_combinator(unit_data.combinator, {type = "fluid", name = unit_data.item, quality = "normal"}, total_count)
@@ -114,7 +116,8 @@ local function update_unit(unit_data, unit_number, force)
 	local inventory_count = entity.get_fluid_count(item)
 	if inventory_count > comfortable then
 		local amount_removed = entity.extract_fluid {name = item, amount = inventory_count - comfortable}
-		unit_data.temperature = combine_tempatures(unit_data.count, unit_data.temperature, amount_removed, entity.get_fluid(1).temperature)
+		local remaining = entity.get_fluid(1)
+		unit_data.temperature = combine_tempatures(unit_data.count, unit_data.temperature, amount_removed, remaining and remaining.temperature or unit_data.temperature)
 		unit_data.count = unit_data.count + amount_removed
 		inventory_count = inventory_count - amount_removed
 		changed = true
@@ -131,6 +134,8 @@ local function update_unit(unit_data, unit_number, force)
 			unit_data.count = unit_data.count - amount_added
 			inventory_count = inventory_count + amount_added
 		end
+		-- count is a float, so a fully drained unit lands on ~1e-9 rather than 0. Snap it, or the unit
+		-- still mines as the *packed* item forever after (upstream issue #14).
 		if unit_data.count < fluid_epsilon then unit_data.count = 0 end
 	end
 
@@ -149,8 +154,8 @@ end)
 
 local function on_created(event)
 	local entity = event.entity
-	-- A ghost must never carry stored contents. Otherwise any ghost-mediated build can be satisfied with
-	-- the plain fluid memory unit while the tags below still restore the fluid, duplicating it.
+	-- See deep-storage-unit: a ghost that carries tags can be satisfied by the plain item while the tags
+	-- still restore the fluid, duplicating it. Wipe the tags at ghost creation.
 	if entity.name == "entity-ghost" and entity.ghost_name == "fluid-memory-unit" then
 		entity.tags = nil
 		return
@@ -313,7 +318,8 @@ local function pre_mined(event)
 		local in_inventory = entity.get_fluid_count(item)
 
 		if in_inventory > 0 then
-			local temperature = entity.get_fluid(1).temperature
+			local current = entity.get_fluid(1)
+			local temperature = current and current.temperature or unit_data.temperature
 			local new_count = unit_data.count + entity.extract_fluid {name = item, amount = in_inventory}
 			unit_data.temperature = combine_tempatures(unit_data.count, unit_data.temperature, in_inventory, temperature)
 			unit_data.count = new_count
