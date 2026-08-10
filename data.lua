@@ -104,7 +104,6 @@ data:extend {
 				{position = {1, 0},  direction = defines.direction.east},
 				{position = {-1, 0}, direction = defines.direction.west}
 			},
-			hide_connection_info = true,
 			base_level = -1
 		},
 		two_direction_only = true,
