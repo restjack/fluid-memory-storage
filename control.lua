@@ -17,6 +17,8 @@ local function setup()
 end
 
 local min = math.min
+-- Fluid amounts are floats and never land exactly on 0, so anything below this counts as empty.
+local fluid_epsilon = 0.001
 -- Called on build, on clone, on filter detect and again on fluid migration. Keep the render id on
 -- unit_data and destroy the previous animation first, or the tinted animations stack up.
 -- update_display_text in shared.lua is the model.
@@ -123,11 +125,12 @@ local function update_unit(unit_data, unit_number, force)
 		if unit_data.count < to_add then
 			to_add = unit_data.count
 		end
-		if to_add > 0.001 then
+		if to_add > fluid_epsilon then
 			local amount_added = entity.insert_fluid {name = item, amount = to_add, temperature = unit_data.temperature}
 			unit_data.count = unit_data.count - amount_added
 			inventory_count = inventory_count + amount_added
 		end
+		if unit_data.count < fluid_epsilon then unit_data.count = 0 end
 	end
 
 	if force or changed then update_unit_exterior(unit_data, inventory_count) end
@@ -272,7 +275,7 @@ local function on_destroyed(event)
 	local count = unit_data.count
 	local buffer = event.buffer
 
-	if buffer and item and count ~= 0 then
+	if buffer and item and count > fluid_epsilon then
 		buffer.clear()
 		local temperature = unit_data.temperature
 		buffer.insert {
@@ -313,6 +316,7 @@ local function pre_mined(event)
 			local new_count = unit_data.count + entity.remove_fluid {name = item, amount = in_inventory}
 			unit_data.temperature = combine_tempatures(unit_data.count, unit_data.temperature, in_inventory, temperature)
 			unit_data.count = new_count
+			if unit_data.count < fluid_epsilon then unit_data.count = 0 end
 		end
 	end
 end
