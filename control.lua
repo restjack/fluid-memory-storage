@@ -17,9 +17,20 @@ local function setup()
 end
 
 local min = math.min
-local function render_fluid_animation(item, entity)
+-- Called on build, on clone, on filter detect and again on fluid migration. Keep the render id on
+-- unit_data and destroy the previous animation first, or the tinted animations stack up.
+-- update_display_text in shared.lua is the model.
+local function render_fluid_animation(unit_data, item)
+	local entity = unit_data.entity
+
+	if unit_data.animation then
+		local render_object = rendering.get_object_by_id(unit_data.animation)
+		if render_object then render_object.destroy() end
+		unit_data.animation = nil
+	end
+
 	local color = prototypes.fluid[item].base_color
-	rendering.draw_animation {
+	unit_data.animation = rendering.draw_animation {
 		animation = "fluid-memory-unit-animation",
 		tint = {
 			min(0.9, color.r + 0.2),
@@ -29,7 +40,7 @@ local function render_fluid_animation(item, entity)
 		render_layer = "higher-object-above",
 		target = entity,
 		surface = entity.surface_index
-	}
+	}.id
 end
 
 script.on_init(setup)
@@ -47,7 +58,7 @@ script.on_configuration_changed(function(changes)
                     changes.migrations.fluid[unit_data.item] ~= ""
                 then
                     unit_data.item = changes.migrations.fluid[unit_data.item]
-                    render_fluid_animation(unit_data.item, unit_data.entity)
+                    render_fluid_animation(unit_data, unit_data.item)
                 else
                     shared.memory_unit_corruption(unit_number, unit_data)
                 end
@@ -77,7 +88,7 @@ local function detect_item(unit_data)
 	local fluid = fluidbox[1]
 	if fluid then
 		fluidbox.set_filter(1, {name = fluid.name, force = true})
-		render_fluid_animation(fluid.name, unit_data.entity)
+		render_fluid_animation(unit_data, fluid.name)
 		unit_data.item = fluid.name
 		unit_data.temperature = fluid.temperature
 		return true
@@ -179,7 +190,7 @@ local function on_created(event)
 		unit_data.temperature = tags.temperature
 		unit_data.item = tags.name
 		entity.fluidbox.set_filter(1, {name = tags.name, force = true})
-		render_fluid_animation(tags.name, entity)
+		render_fluid_animation(unit_data, tags.name)
 		update_unit(unit_data, entity.unit_number, true)
 	else
 		shared.update_power_usage(unit_data, 0)
@@ -228,7 +239,7 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 	end
 
 	local item = unit_data.item
-	storage.units[destination.unit_number] = {
+	local new_unit_data = {
 		powersource = powersource,
 		combinator = combinator,
 		item = item,
@@ -238,11 +249,12 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 		comfortable = unit_data.comfortable,
 		lag_id = math.random(0, update_slots - 1)
 	}
+	storage.units[destination.unit_number] = new_unit_data
 
 	if item then
-		render_fluid_animation(item, destination)
+		render_fluid_animation(new_unit_data, item)
 		destination.fluidbox.set_filter(1, {name = item, force = true})
-		update_unit(storage.units[destination.unit_number], destination.unit_number, true)
+		update_unit(new_unit_data, destination.unit_number, true)
 	end
 end)
 
