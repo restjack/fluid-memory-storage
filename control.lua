@@ -208,7 +208,7 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 		powersource = powersource.clone {position = position, surface = surface}
 	else
 		powersource = surface.create_entity {
-			name = "memory-unit-powersource",
+			name = "fluid-memory-unit-powersource",
 			position = position,
 			force = entity.force_index
 		}
