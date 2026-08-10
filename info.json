@@ -1,8 +1,9 @@
 {
   "name": "fluid-memory-storage-continued",
-  "version": "1.7.11",
+  "version": "1.7.12",
   "title": "Fluid Memory Storage (Continued)",
   "author": "restjack",
+  "homepage": "https://github.com/restjack/fluid-memory-storage/tree/continued",
   "description": "An alternative to flare stack/voiding fluids. The Fluid Memory Unit can store an infinite amount of any liquid or gas. The more fluid you store, the more power it will require! Continuation fork of notnotmelon's Fluid Memory Storage: Factorio 2.1 support and bug fixes only, no new features and no balance changes. Retires if the original updates.",
   "factorio_version": "2.1",
   "dependencies": [
@@ -10,6 +11,7 @@
     "? deep-storage-unit",
     "(?) PickerDollies",
     "! logistic-memory-units",
+    "? deep-storage-unit-continued",
     "! fluid-memory-storage"
   ]
 }

@@ -1,4 +1,5 @@
 require "gui"
+local adopt_orphaned_units = require "adopt"
 
 local shared = require "shared"
 local update_rate = shared.update_rate
@@ -47,6 +48,7 @@ end
 
 script.on_init(setup)
 script.on_configuration_changed(function(changes)
+	adopt_orphaned_units()
 	setup()
 
 	for unit_number, unit_data in pairs(storage.units) do
