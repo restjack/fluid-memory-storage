@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.7.11
+Date: 2026-08-09
+  Bugfixes:
+    - Fluid memory unit ghosts no longer carry stored contents, which could duplicate the entire contents of a unit on any ghost-mediated build (blueprint, undo, super-force-build, construction robots, repair turrets). Resolves https://github.com/notnotmelon/fluid-memory-storage/issues/15
+    - A drained unit now unpacks as the plain item again instead of keeping a float remainder. Resolves https://github.com/notnotmelon/fluid-memory-storage/issues/14
+    - Fixed the clone fallback trying to create deep-storage-unit's powersource prototype, which crashed when that mod was not installed.
+    - Mining or destroying a fluid memory unit that is missing from storage.units no longer crashes the save.
+    - Fluid animations no longer stack on top of each other after a rebuild, clone or fluid migration.
+    - Guarded a divide-by-zero in the temperature combiner.
+---------------------------------------------------------------------------------------------------
 Version: 1.7.9
 Date: 2025-08-19
   Bugfixes:

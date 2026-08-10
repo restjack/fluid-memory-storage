@@ -21,7 +21,7 @@ data:extend {
 	{
 		type = "item",
 		name = "fluid-memory-unit",
-		icon = "__fluid-memory-storage__/graphics/icon/fluid-memory-unit.png",
+		icon = "__fluid-memory-storage-continued__/graphics/icon/fluid-memory-unit.png",
 		icon_size = 64,
 		icon_mipmaps = 4,
 		stack_size = 50,
@@ -36,12 +36,12 @@ data:extend {
 		weight = 10000000,
 		icons = {
 			{
-				icon = "__fluid-memory-storage__/graphics/icon/fluid-memory-unit.png",
+				icon = "__fluid-memory-storage-continued__/graphics/icon/fluid-memory-unit.png",
 				icon_size = 64,
 				scale = 0.5
 			},
 			{
-				icon = "__fluid-memory-storage__/graphics/icon/packing-tape-50.png",
+				icon = "__fluid-memory-storage-continued__/graphics/icon/packing-tape-50.png",
 				icon_size = 64,
 				icon_mipmaps = 4
 			}
@@ -58,7 +58,7 @@ data:extend {
 	{
 		type = "animation",
 		name = "fluid-memory-unit-animation",
-		filename = "__fluid-memory-storage__/graphics/entity/fluid-background.png",
+		filename = "__fluid-memory-storage-continued__/graphics/entity/fluid-background.png",
 		priority = "extra-high",
 		size = {256, 256},
 		shift = {0.25, -0.0625},
@@ -78,7 +78,7 @@ data:extend {
 		},
 		energy_usage = "1000W",
 		collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
-		icon = "__fluid-memory-storage__/graphics/icon/fluid-memory-unit.png",
+		icon = "__fluid-memory-storage-continued__/graphics/icon/fluid-memory-unit.png",
 		icon_size = 64,
 		icon_mipmaps = 4,
 		collision_mask = {layers = {}},
@@ -92,7 +92,7 @@ data:extend {
 	{
 		name = "fluid-memory-unit",
 		type = "storage-tank",
-		icon = "__fluid-memory-storage__/graphics/icon/fluid-memory-unit.png",
+		icon = "__fluid-memory-storage-continued__/graphics/icon/fluid-memory-unit.png",
 		icon_size = 64,
 		icon_mipmaps = 4,
 		fluid_box = {
@@ -112,7 +112,7 @@ data:extend {
 		window_bounding_box = {{-1, -1}, {1, 1}},
 		pictures = {
 			picture = {
-				filename = "__fluid-memory-storage__/graphics/entity/fluid-memory-unit.png",
+				filename = "__fluid-memory-storage-continued__/graphics/entity/fluid-memory-unit.png",
 				priority = "high",
 				size = {256, 256},
 				shift = {0.25, -0.0625},
@@ -146,13 +146,13 @@ data:extend {
 	{
 		type = "technology",
 		name = "fluid-memory-storage",
-		icon = "__fluid-memory-storage__/graphics/technology/fluid-memory-storage.png",
+		icon = "__fluid-memory-storage-continued__/graphics/technology/fluid-memory-storage.png",
 		icon_size = 128,
 		effects = {{
 			recipe = "fluid-memory-unit",
 			type = "unlock-recipe"
 		}},
-		prerequisites = (mods["deep-storage-unit"] and {"memory-unit"} or {
+		prerequisites = ((mods["deep-storage-unit"] or mods["deep-storage-unit-continued"]) and {"memory-unit"} or {
 			"chemical-science-pack",
 			"efficiency-module",
 			"energy-shield-equipment"
@@ -174,7 +174,7 @@ data:extend {
 		selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
 		flags = {"placeable-neutral", "not-deconstructable", "not-flammable", "not-upgradable", "not-rotatable", "hide-alt-info", "placeable-off-grid"},
 		hidden = true,
-		icon = "__fluid-memory-storage__/graphics/icon/fluid-memory-unit.png",
+		icon = "__fluid-memory-storage-continued__/graphics/icon/fluid-memory-unit.png",
 		icon_size = 64,
 		icon_mipmaps = 4,
 		item_slot_count = 1,

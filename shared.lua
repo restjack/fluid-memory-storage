@@ -23,6 +23,8 @@ local function compactify(n)
 	return {"big-numbers." .. suffix, n}
 end
 
+-- Dead code in this mod (nothing calls it, and "blank-gui-item" is a deep-storage-unit prototype), kept
+-- only to stay in sync with the item-side shared.lua. Same guard/assign mismatch fix as over there.
 local function open_inventory(player)
 	if not storage.blank_gui_item or not storage.blank_gui_item.valid then
 		local inventory = game.create_inventory(1)
@@ -152,6 +154,8 @@ end
 local function combine_tempatures(first_count, first_tempature, second_count, second_tempature)
 	if first_tempature == second_tempature then return first_tempature end
 	local total_count = first_count + second_count
+	-- Without this guard an empty-into-empty combine yields 0/0 = NaN, which then poisons
+	-- unit_data.temperature permanently and propagates into every later insert_fluid.
 	if total_count == 0 then return first_tempature or second_tempature end
 	if first_count == 0 then return second_tempature end
 	if second_count == 0 then return first_tempature end

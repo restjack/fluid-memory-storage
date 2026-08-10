@@ -1,68 +1,43 @@
-[![](https://img.shields.io/badge/dynamic/json?color=orange&label=Factorio&query=downloads_count&suffix=%20downloads&url=https%3A%2F%2Fmods.factorio.com%2Fapi%2Fmods%2Ffluid-memory-storage&style=for-the-badge)](https://mods.factorio.com/mod/fluid-memory-storage) [![](https://img.shields.io/badge/Discord-Community-blue?style=for-the-badge)](https://discord.gg/SAUq8hcZkq) [![](https://img.shields.io/github/issues/notnotmelon/fluid-memory-storage?label=Bug%20Reports&style=for-the-badge)](https://github.com/notnotmelon/fluid-memory-storage/issues) [![](https://img.shields.io/github/issues-pr/notnotmelon/fluid-memory-storage?label=Pull%20Requests&style=for-the-badge)](https://github.com/notnotmelon/fluid-memory-storage/pulls)
+# Fluid Memory Storage (Continued)
 
-### Adds a container that can store an infinite amount of any fluid
+A **continuation fork** of [fluid-memory-storage](https://github.com/notnotmelon/fluid-memory-storage) by
+**notnotmelon** (Zachary Picco), MIT licensed. All of the design, the code and the artwork are his.
 
-Graphics from kaueNP.
-Compatible with all mods.
-Packed unit graphic from calcwizard's Packing Tape (MIT). https://mods.factorio.com/mod/packing-tape
+This branch is what is published on the mod portal as `fluid-memory-storage-continued`. The `main` branch of
+this repository is a mirror of upstream, and the pull requests below are offered against it.
 
----
+## Scope, as a promise
 
-### Packed units
+- Factorio 2.1 support
+- Bug fixes
+- **No new features. No balance changes. No redesign.**
 
-Q: What happens when a unit is broken? Are my fluids lost?
+**This fork retires the day notnotmelon publishes a 2.1 release.** It will be marked deprecated on the
+portal and point back at the original. Because the prototype names are unchanged, switching in either
+direction is just swapping the mod - existing units keep their contents.
 
-A: Fluids are not lost. Fluids are "packed" inside the item and are recovered when you place the unit back down.
+## The fixes are offered upstream first
 
-![](https://i.imgur.com/U5drgmQ.png)
+[fluid-memory-storage#18](https://github.com/notnotmelon/fluid-memory-storage/pull/18) is open with every bug fix in this branch.
+If it merges, this fork has done its job and goes away. The fork exists because 2.1 players have no
+working version today, not because the PR is expected to fail.
 
-Warning: If a fluid unit is destroyed (biters, nuke, or otherwise) then you will NOT get a packed unit and your items will be lost!
+## What changed from upstream
 
----
+See `changelog.txt` - notnotmelon's history is intact, with our entry on top. In short: the item/fluid
+duplication bug that ghost-mediated builds could trigger, several crash paths, a GUI inventory leak, and
+Factorio 2.1 support.
 
-### Power
+Verified in game on 2.1.9 before release: the duplication bug was reproduced on the unpatched build and
+confirmed gone on this one, with no loss of stored contents.
 
-The fluid unit requires power to function!
-The power usage is equal to:
-1MW + (ceil(fluid amount / 1000) ^ 0.35) * 300kW
-The scale factor be changed in the mod settings.
+## Rename mechanics, for anyone diffing this against upstream
 
-If it runs out of power, then it will not accept any more fluids until it gets power again.
+A fork needs a new internal name, and a Factorio mod's name appears in every asset path as
+`__mod-name__/...`. Those paths are rewritten here. Deliberately **not** changed: prototype names, so
+saves carry over; and the `memory-unit-power-usage` setting name, so a player's power setting survives
+the swap.
 
-![](https://i.imgur.com/W2Qxm3F.png)
+## License
 
----
-
-### Circuits
-
-Memory units can connect to the circuit network! Simply attach a red or green wire to the circle on the top of the container.
-This will read both the type and amount of whatever you have stored in the unit.
-
-Circuit signals in Factorio can only go up to 2,147,483,647. If you happen to have more items than this stored in a memory unit, then the signal will still only display as 2.1G.
-
-
----
-
-### UPS
-
-This mod is optimized. Should have a very minor impact on your UPS.
-
----
-
-### Graphics
-
-The color of the unit is based on the fluid inside!
-
----
-
-### Custom GUI
-
-Fluid units have a custom gui as of v1.4.0!
-
-![](https://i.imgur.com/g9BwpM0.png)
-
----
-
-### Addon
-
-This mod is the official add-on to the [Memory Storage mod](https://mods.factorio.com/mod/deep-storage-unit), but they can work separately if you don't need both.
+MIT, unchanged, with the original copyright notice intact. See `LICENSE`.
