@@ -24,14 +24,14 @@ local function compactify(n)
 end
 
 local function open_inventory(player)
-	if not storage.blank_gui_item then
+	if not storage.blank_gui_item or not storage.blank_gui_item.valid then
 		local inventory = game.create_inventory(1)
 		inventory[1].set_stack("blank-gui-item")
 		inventory[1].allow_manual_label_change = false
-		storage.empty_gui_item = inventory[1]
+		storage.blank_gui_item = inventory[1]
 	end
 	player.opened = nil
-	player.opened = storage.empty_gui_item
+	player.opened = storage.blank_gui_item
 	return player.opened
 end
 
