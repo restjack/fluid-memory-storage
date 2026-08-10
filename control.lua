@@ -198,6 +198,7 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 	local destination = event.destination
 
 	local unit_data = storage.units[entity.unit_number]
+	if not unit_data then return end
 	local position = destination.position
 	local surface = destination.surface
 
@@ -250,9 +251,10 @@ local function on_destroyed(event)
 	if entity.name ~= "fluid-memory-unit" then return end
 
 	local unit_data = storage.units[entity.unit_number]
+	if not unit_data then return end
 	storage.units[entity.unit_number] = nil
-	unit_data.powersource.destroy()
-	unit_data.combinator.destroy()
+	if unit_data.powersource.valid then unit_data.powersource.destroy() end
+	if unit_data.combinator.valid then unit_data.combinator.destroy() end
 
 	local item = unit_data.item
 	local count = unit_data.count
@@ -288,6 +290,7 @@ local function pre_mined(event)
 	if entity.name ~= "fluid-memory-unit" then return end
 
 	local unit_data = storage.units[entity.unit_number]
+	if not unit_data then return end
 	local item = unit_data.item
 
 	if item then
