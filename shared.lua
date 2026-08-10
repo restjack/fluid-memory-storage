@@ -152,6 +152,9 @@ end
 local function combine_tempatures(first_count, first_tempature, second_count, second_tempature)
 	if first_tempature == second_tempature then return first_tempature end
 	local total_count = first_count + second_count
+	if total_count == 0 then return first_tempature or second_tempature end
+	if first_count == 0 then return second_tempature end
+	if second_count == 0 then return first_tempature end
 	return (first_tempature * first_count / total_count) + (second_tempature * second_count / total_count)
 end
 
