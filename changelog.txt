@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.7.13
+Date: 2026-11-27
+  Bugfixes:
+    - Fixed a crash on current Factorio 2.1 ("value for required field 'name' is missing" in set_fluid_filter) when placing a unit, when a unit first receives fluid, when placing a unit that holds fluid, when a unit is cloned, and when loading a save that adopts units from the original mod. LuaEntity.set_fluid_filter now takes a fluid name instead of a filter table; the mod uses the new form and falls back to the old one on early 2.1 builds.
+---------------------------------------------------------------------------------------------------
 Version: 1.7.12
 Date: 2026-08-10
   Features:

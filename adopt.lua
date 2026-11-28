@@ -86,7 +86,7 @@ local function adopt_orphaned_units()
 					else
 						no_temperature = no_temperature + 1
 					end
-					entity.set_fluid_filter(1, {fluid = item})
+					shared.set_fluid_filter(entity, item)
 				elseif not item then
 					without_combinator = without_combinator + 1
 				end

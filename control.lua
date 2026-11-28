@@ -94,7 +94,7 @@ end
 local function detect_item(unit_data)
 	local fluid = unit_data.entity.get_fluid(1)
 	if fluid then
-		unit_data.entity.set_fluid_filter(1, {fluid = fluid.name})
+		shared.set_fluid_filter(unit_data.entity, fluid.name)
 		render_fluid_animation(unit_data, fluid.name)
 		unit_data.item = fluid.name
 		unit_data.temperature = fluid.temperature
@@ -200,7 +200,7 @@ local function on_created(event)
 		unit_data.count = tags.count
 		unit_data.temperature = tags.temperature
 		unit_data.item = tags.name
-		entity.set_fluid_filter(1, {fluid = tags.name})
+		shared.set_fluid_filter(entity, tags.name)
 		render_fluid_animation(unit_data, tags.name)
 		update_unit(unit_data, entity.unit_number, true)
 	else
@@ -264,7 +264,7 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 
 	if item then
 		render_fluid_animation(new_unit_data, item)
-		destination.set_fluid_filter(1, {fluid = item})
+		shared.set_fluid_filter(destination, item)
 		update_unit(new_unit_data, destination.unit_number, true)
 	end
 end)

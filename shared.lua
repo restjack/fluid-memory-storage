@@ -162,7 +162,17 @@ local function combine_tempatures(first_count, first_tempature, second_count, se
 	return (first_tempature * first_count / total_count) + (second_tempature * second_count / total_count)
 end
 
+-- LuaEntity.set_fluid_filter changed its second argument during 2.1: early 2.1 builds (2.1.9) take a
+-- FluidFilter table {fluid = name}, current stable (2.1.23+) takes a plain FluidID string and rejects
+-- the table with "value for required field 'name' is missing". Try the new form, fall back to the old.
+local function set_fluid_filter(entity, name)
+	if not pcall(entity.set_fluid_filter, 1, name) then
+		entity.set_fluid_filter(1, {fluid = name})
+	end
+end
+
 return {
+	set_fluid_filter = set_fluid_filter,
 	update_display_text = update_display_text,
 	update_combinator = update_combinator,
 	has_power = has_power,
